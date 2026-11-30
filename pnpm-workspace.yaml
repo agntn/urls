@@ -17,7 +17,7 @@ minimumReleaseAgeExclude:
 # One version per name for the library and docs/, which bundles the library from ../src.
 catalogs:
   deps:
-    "@agntn/tools": 0.3.1
+    "@agntn/tools": 0.3.3
     "@modelcontextprotocol/server": 2.4.0
     better-sqlite3: 12.11.1
     docus: 5.13.0
