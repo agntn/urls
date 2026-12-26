@@ -1,7 +1,7 @@
 {
   "name": "@agntn/urls",
   "version": "0.2.1",
-  "description": "Unified passive URL discovery library for AI agents and CLI",
+  "description": "Unified passive URL discovery library and CLI for humans and agents",
   "keywords": [
     "agents",
     "cli",
