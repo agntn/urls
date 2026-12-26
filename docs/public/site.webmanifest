@@ -1,7 +1,7 @@
 {
   "name": "@agntn/urls",
   "short_name": "urls",
-  "description": "Passive URL discovery over web archives and threat intel indexes, for agents and the CLI",
+  "description": "Passive URL discovery over web archives and threat intel indexes, for humans and agents, with a CLI",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0b0d10",

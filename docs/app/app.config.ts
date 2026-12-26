@@ -5,7 +5,7 @@ export default defineAppConfig({
   seo: {
     title: "@agntn/urls",
     description:
-      "Passive URL discovery for AI agents and the CLI. Web archives and threat intel indexes behind one API: Wayback, Common Crawl, AlienVault OTX, URLScan and more.",
+      "Passive URL discovery for humans and agents, with a CLI. Web archives and threat intel indexes behind one API: Wayback, Common Crawl, AlienVault OTX, URLScan and more.",
     schema: {
       type: "SoftwareApplication",
       applicationCategory: "DeveloperApplication",
