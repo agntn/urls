@@ -1,4 +1,4 @@
-import type { H3Event } from "h3";
+import { createError, isError, type H3Event } from "h3";
 import { hash } from "ohash";
 
 type Query = Record<string, unknown>;
@@ -131,13 +131,11 @@ export function cacheKey(prefix: string, params: Readonly<Record<string, unknown
   return `${prefix}:${JSON.stringify(entries)}`;
 }
 
-/** Turns a library error into the 4xx the browser can show. */
-export function toHttpError(error: unknown): never {
-  if (error && typeof error === "object" && "statusCode" in error) {
-    throw error;
-  }
+/** Only h3 errors speak for the explorer. A source's statusCode belongs to the source. */
+export function toHttpError(error: unknown, statusCode: 400 | 502): never {
+  if (isError(error)) throw error;
   const message = error instanceof Error ? error.message : String(error);
-  throw createError({ statusCode: 400, statusMessage: message.slice(0, 300) });
+  throw createError({ statusCode, statusMessage: message.slice(0, 300) });
 }
 
 export function markPublic(event: H3Event, seconds: number): void {

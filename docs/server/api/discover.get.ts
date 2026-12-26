@@ -91,14 +91,7 @@ export default defineEventHandler(async (event) => {
       }
     });
   } catch (error) {
-    if (error instanceof InvalidInputError || error instanceof UnknownProviderError) {
-      return toHttpError(error);
-    }
-    if (error && typeof error === "object" && "statusCode" in error) {
-      throw error;
-    }
-    /** A source that failed on its own (network, rate limit, missing key) is the upstream's answer, not the caller's mistake. */
-    const message = error instanceof Error ? error.message : String(error);
-    throw createError({ statusCode: 502, statusMessage: message.slice(0, 300) });
+    const badRequest = error instanceof InvalidInputError || error instanceof UnknownProviderError;
+    return toHttpError(error, badRequest ? 400 : 502);
   }
 });
