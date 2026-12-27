@@ -4,7 +4,7 @@ Docus site for `@agntn/urls` at urls.agntn.dev. Markdown lives in `content/`. Th
 
 ## Layout
 
-```
+```text
 docs/
 ├── nuxt.config.ts                 # extends: ['docus'], cloudflare_module preset, library alias, local fonts, Shiki theme
 ├── shiki-theme.ts                 # code block theme, every colour a `--shiki-token-*` variable from app.css
@@ -32,6 +32,8 @@ pnpm build                            # Cloudflare Workers output in .output/, c
 pnpm deploy                           # build, then wrangler deploy to urls.agntn.dev
 node scripts/record-landing.ts        # refresh the landing samples (live network)
 ```
+
+Why is `better-sqlite3` still in the lockfile? Docus needs the peer. Prerendering uses `node:sqlite`, so leave the addon's build disabled.
 
 Deployment: Nitro preset `cloudflare_module`. Nuxt Content needs a D1 binding named `DB` and the response cache a KV binding named `CACHE`. `wrangler.jsonc` binds both to `agntn-urls`: the D1 database lives in the EU jurisdiction, which the binding doesn't repeat because the id already names it.
 
