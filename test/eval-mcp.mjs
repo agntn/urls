@@ -5,7 +5,7 @@
  * separate raw spawn asserts every stdout line parses as JSON. One live discover proves the
  * network path; set URLS_EVAL_OFFLINE=1 to skip it.
  */
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
@@ -71,6 +71,43 @@ check(
     }),
   rawStdout,
 );
+
+const params = {
+  _meta: {
+    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+    "io.modelcontextprotocol/clientInfo": { name: "urls-eval", version: "1.0.0" },
+    "io.modelcontextprotocol/clientCapabilities": { elicitation: { form: {} } },
+  },
+};
+const input = [
+  { id: 1, method: "server/discover", params },
+  { method: "notifications/roots/list_changed", params: {} },
+  { id: 2, method: "tools/list", params },
+]
+  .map((frame) => `${JSON.stringify({ jsonrpc: "2.0", ...frame })}\n`)
+  .join("");
+
+for (const mode of ["0", "1"]) {
+  const run = spawnSync("node", [CLI, "mcp"], {
+    env: { ...env, URLS_DIST: mode },
+    input,
+    encoding: "utf8",
+    timeout: 10_000,
+  });
+  const replies = run.stdout
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  const list = replies.find((reply) => reply.id === 2)?.result;
+  check(
+    `a bare roots notification keeps MCP on 2026 (URLS_DIST=${mode})`,
+    run.status === 0 &&
+      replies.find((reply) => reply.id === 1)?.result.resultType === "complete" &&
+      list?.resultType === "complete" &&
+      list.tools.map((tool) => tool.name).join(",") === "urls_providers,urls_discover",
+    run.stdout || run.stderr,
+  );
+}
 
 const transport = new StdioClientTransport({ command: "node", args: [CLI, "mcp"], env });
 const client = new Client({ name: "urls-eval", version: "1.0.0" });
