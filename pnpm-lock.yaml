@@ -12,9 +12,6 @@ catalogs:
     '@modelcontextprotocol/server':
       specifier: 2.4.0
       version: 2.4.0
-    better-sqlite3:
-      specifier: 12.11.1
-      version: 12.11.1
     docus:
       specifier: 5.13.0
       version: 5.13.0
@@ -148,9 +145,6 @@ importers:
 
   docs:
     dependencies:
-      better-sqlite3:
-        specifier: catalog:deps
-        version: 12.11.1
       docus:
         specifier: catalog:deps
         version: 5.13.0(4e895c23c6043a1792fe071af00fd59a)

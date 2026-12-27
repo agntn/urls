@@ -3,7 +3,7 @@ packages:
 
 allowBuilds:
   "@google/genai": false
-  better-sqlite3: true
+  better-sqlite3: false
   esbuild: true
   onnxruntime-node: false
   protobufjs: false
@@ -19,7 +19,6 @@ catalogs:
   deps:
     "@agntn/tools": 0.4.0
     "@modelcontextprotocol/server": 2.4.0
-    better-sqlite3: 12.11.1
     docus: 5.13.0
     nuxt: 4.5.2
     ohash: 2.0.11

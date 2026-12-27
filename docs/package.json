@@ -10,7 +10,6 @@
     "deploy": "pnpm build && wrangler deploy"
   },
   "dependencies": {
-    "better-sqlite3": "catalog:deps",
     "docus": "catalog:deps",
     "nuxt": "catalog:deps",
     "ohash": "catalog:deps",
