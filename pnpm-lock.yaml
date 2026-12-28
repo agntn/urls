@@ -7,8 +7,8 @@ settings:
 catalogs:
   deps:
     '@agntn/tools':
-      specifier: 0.4.0
-      version: 0.4.0
+      specifier: 0.4.2
+      version: 0.4.2
     '@modelcontextprotocol/server':
       specifier: 2.4.0
       version: 2.4.0
@@ -98,7 +98,7 @@ importers:
     dependencies:
       '@agntn/tools':
         specifier: catalog:deps
-        version: 0.4.0(@earendil-works/pi-coding-agent@1.5.2(@aws-sdk/credential-provider-node@3.972.82)(@modelcontextprotocol/sdk@1.30.0(supports-color@10.2.2)(zod@4.5.4))(@smithy/signature-v4@5.7.3)(supports-color@10.2.2)(ws@8.21.3)(zod@4.5.4))(@modelcontextprotocol/server@2.4.0)(@oh-my-pi/pi-coding-agent@18.0.0)(ai@7.0.114(zod@4.5.4))(zod@4.5.4)
+        version: 0.4.2(@earendil-works/pi-coding-agent@1.5.2(@aws-sdk/credential-provider-node@3.972.82)(@modelcontextprotocol/sdk@1.30.0(supports-color@10.2.2)(zod@4.5.4))(@smithy/signature-v4@5.7.3)(supports-color@10.2.2)(ws@8.21.3)(zod@4.5.4))(@modelcontextprotocol/server@2.4.0)(@oh-my-pi/pi-coding-agent@18.0.0)(ai@7.0.114(zod@4.5.4))(zod@4.5.4)
       '@modelcontextprotocol/server':
         specifier: catalog:deps
         version: 2.4.0
@@ -196,8 +196,8 @@ packages:
       oxlint: '>=1.78.0'
       oxlint-tsgolint: '>=7.0.2001'
 
-  '@agntn/tools@0.4.0':
-    resolution: {integrity: sha512-JfPGXIcgMvVSP9MhyOiNFepwmBy0GUH3ETd22SoDlXtTa9lIdAVLtUPuwHCahaOcYXTf00h4ASTJwFQqeiRXkQ==}
+  '@agntn/tools@0.4.2':
+    resolution: {integrity: sha512-Gz4wZ8SkYyOlhjKZ7sRkBeKwOButulaK2OFr0jqyISKB0csUjmQttTuzu0bsE0eQ2iVAdZk6DeaKhDLICCXsTg==}
     engines: {node: '>=26'}
     peerDependencies:
       '@earendil-works/pi-coding-agent': '>=0.84.2 <2'
@@ -5550,6 +5550,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -6074,6 +6075,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-agent@3.0.0:
     resolution: {integrity: sha512-PT6XReJ+D07JvGoxQMkT6qji/jVNfX/h364XHZOWeRzy64sSFr+xJ5OX7LI3b4MPQzdL4H8Y8M0xzPpsVMwA8Q==}
@@ -9250,7 +9252,7 @@ snapshots:
       oxlint: 1.78.0(oxlint-tsgolint@7.0.2001)
       oxlint-tsgolint: 7.0.2001
 
-  '@agntn/tools@0.4.0(@earendil-works/pi-coding-agent@1.5.2(@aws-sdk/credential-provider-node@3.972.82)(@modelcontextprotocol/sdk@1.30.0(supports-color@10.2.2)(zod@4.5.4))(@smithy/signature-v4@5.7.3)(supports-color@10.2.2)(ws@8.21.3)(zod@4.5.4))(@modelcontextprotocol/server@2.4.0)(@oh-my-pi/pi-coding-agent@18.0.0)(ai@7.0.114(zod@4.5.4))(zod@4.5.4)':
+  '@agntn/tools@0.4.2(@earendil-works/pi-coding-agent@1.5.2(@aws-sdk/credential-provider-node@3.972.82)(@modelcontextprotocol/sdk@1.30.0(supports-color@10.2.2)(zod@4.5.4))(@smithy/signature-v4@5.7.3)(supports-color@10.2.2)(ws@8.21.3)(zod@4.5.4))(@modelcontextprotocol/server@2.4.0)(@oh-my-pi/pi-coding-agent@18.0.0)(ai@7.0.114(zod@4.5.4))(zod@4.5.4)':
     optionalDependencies:
       '@earendil-works/pi-coding-agent': 1.5.2(@aws-sdk/credential-provider-node@3.972.82)(@modelcontextprotocol/sdk@1.30.0(supports-color@10.2.2)(zod@4.5.4))(@smithy/signature-v4@5.7.3)(supports-color@10.2.2)(ws@8.21.3)(zod@4.5.4)
       '@modelcontextprotocol/server': 2.4.0
