@@ -19,8 +19,8 @@ catalogs:
   deps:
     "@agntn/tools": 0.5.0
     "@modelcontextprotocol/server": 2.4.0
-    docus: 5.13.0
-    nuxt: 4.5.2
+    docus: 5.15.1
+    nuxt: 4.7.1
     ohash: 2.0.11
     ufo: 1.6.4
   dev:
@@ -30,8 +30,8 @@ catalogs:
     "@iconify-json/simple-icons": 1.2.94
     "@iconify-json/vscode-icons": 1.2.76
     "@modelcontextprotocol/client": 2.4.0
-    "@nuxt/content": 3.16.0
-    "@nuxt/ui": 4.11.0
+    "@nuxt/content": 3.17.1
+    "@nuxt/ui": 4.13.3
     "@oh-my-pi/pi-coding-agent": 18.0.0
     "@types/node": 26.2.0
     "@vueuse/core": 14.4.0
@@ -40,7 +40,7 @@ catalogs:
     h3: 1.15.11
     obuild: 0.4.40
     oxlint-tsgolint: 7.0.2009
-    shiki: 4.4.3
+    shiki: 4.8.2
     typescript: 7.0.2
     vite-plus: 1.9.0
     wrangler: 4.128.0
