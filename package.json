@@ -58,11 +58,11 @@
   "scripts": {
     "build": "obuild",
     "dev": "obuild --stub",
-    "fmt": "pnpm build && oxlint . --fix && oxfmt .",
-    "lint": "pnpm build && oxlint . && oxfmt --check .",
+    "fmt": "pnpm build && vp lint --fix && vp fmt",
+    "lint": "pnpm build && vp lint && vp fmt --check",
     "typecheck": "tsc --noEmit --skipLibCheck && pnpm build && tsc --noEmit -p tsconfig.extensions.json",
-    "test": "vitest --run",
-    "test:watch": "vitest",
+    "test": "vp test run",
+    "test:watch": "vp test watch",
     "test:cli": "pnpm build && node test/eval-cli.mjs",
     "test:mcp": "pnpm build && node test/eval-mcp.mjs",
     "test:packed": "node test/eval-packed.mjs",
@@ -83,12 +83,12 @@
     "@types/node": "catalog:dev",
     "ai": "catalog:dev",
     "changelogen": "catalog:dev",
+    "h3": "catalog:dev",
     "obuild": "catalog:dev",
-    "oxfmt": "catalog:dev",
-    "oxlint": "catalog:dev",
+    "ohash": "catalog:deps",
     "oxlint-tsgolint": "catalog:dev",
     "typescript": "catalog:dev",
-    "vitest": "catalog:dev"
+    "vite-plus": "catalog:dev"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=0.84.2 <2",

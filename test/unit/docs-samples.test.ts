@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { listProviders, UrlCollector } from "../../src/index.ts";
 import { LANDING_SAMPLES, restoreRecord, toolText } from "../../docs/app/utils/discover.ts";
 import { PROVIDERS } from "../../docs/app/utils/providers.ts";

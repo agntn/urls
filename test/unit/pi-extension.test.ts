@@ -4,7 +4,7 @@ import type {
   ExtensionToolContext,
   ToolDefinition,
 } from "@earendil-works/pi-coding-agent";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { requireTool, stubHanging, stubJSON } from "../helpers.ts";
 import { DEFAULT_DISCOVER_LIMIT } from "../../src/core/types.ts";
 import { urlsTools } from "../../src/tools.ts";

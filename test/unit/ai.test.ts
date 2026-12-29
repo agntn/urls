@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { discoverTool, providersTool, urlsAiTools } from "../../src/ai.ts";
 import { urlsTools } from "../../src/tools.ts";
 import { stubHanging, stubJSON } from "../helpers.ts";

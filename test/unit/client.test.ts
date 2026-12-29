@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getJSON, getTextLines } from "../../src/core/client.ts";
 import { HTTPError, NotFoundError } from "../../src/core/errors.ts";
 import { stubHanging } from "../helpers.ts";
