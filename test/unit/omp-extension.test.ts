@@ -17,15 +17,6 @@ import { DEFAULT_DISCOVER_LIMIT } from "../../src/core/types.ts";
 import { urlsTools } from "../../src/tools.ts";
 import urlsOmpExtension from "../../extensions/omp/urls.ts";
 
-/* Stands in for the host `Text`, keeping the drawn line for the assertion. */
-class CapturedText {
-  readonly text: string;
-
-  constructor(text: string) {
-    this.text = text;
-  }
-}
-
 /* The host build wraps the JSON Schema in `Type.Unsafe` and emits it verbatim. */
 const hostTypebox = {
   Type: { Unsafe: (schema: unknown) => schema },
@@ -55,9 +46,6 @@ async function registerExtensionTools(): Promise<RegisteredExtension> {
   await urlsOmpExtension(
     strictDouble<ExtensionAPI>("ExtensionAPI", {
       typebox: hostTypebox,
-      pi: strictDouble<ExtensionAPI["pi"]>("ExtensionAPI.pi", {
-        Text: CapturedText as unknown as ExtensionAPI["pi"]["Text"],
-      }),
       setLabel(label) {
         labels.push(label);
       },
@@ -70,12 +58,11 @@ async function registerExtensionTools(): Promise<RegisteredExtension> {
 }
 
 /* Writes its styling calls into the output, so a test sees what went where. */
-const theme = strictDouble<Theme>("Theme", {
+const theme = strictDouble<Theme & { symbols: undefined }>("Theme", {
   fg: (color, text) => `${color}(${text})`,
-  styledSymbol: (symbol, color) => `${color}:${symbol}`,
+  symbols: undefined,
+  symbol: (key) => key,
   spinnerFrames: ["frame-0", "frame-1"],
-  format: strictDouble<Theme["format"]>("Theme.format", { bracketLeft: "[", bracketRight: "]" }),
-  sep: strictDouble<Theme["sep"]>("Theme.sep", { dot: " | " }),
 });
 
 /* What `hostContext` in `@agntn/tools` reads off OMP's `ctx`, for a host without a UI. */
@@ -112,8 +99,8 @@ describe("urls OMP extension", () => {
   });
 
   it.each([
-    [false, undefined, "success:status.done"],
-    [true, undefined, "muted:status.pending"],
+    [false, undefined, "success(status.done)"],
+    [true, undefined, "muted(status.pending)"],
     [true, 3, "frame-1"],
   ] as const)(
     "renders the host theme for partial=%s, frame=%s",
@@ -126,7 +113,7 @@ describe("urls OMP extension", () => {
         theme,
       );
 
-      expect((drawn as unknown as CapturedText).text).toBe(
+      expect(drawn?.render(100).join("")).toBe(
         `${icon} accent(Discover URLs): muted(example .com)`,
       );
     },
@@ -136,12 +123,22 @@ describe("urls OMP extension", () => {
     const tool = requireTool((await registerExtensionTools()).tools, "urls_providers");
     const drawn = tool.renderCall?.({} as never, { expanded: false, isPartial: false }, theme);
 
-    expect((drawn as unknown as CapturedText).text).toBe(
-      "success:status.done accent(List Providers): muted(list)",
+    expect(drawn?.render(100).join("")).toBe(
+      "success(status.done) accent(List Providers): muted(list)",
     );
   });
 
-  /** The adapter's own result line is a status and a badge, which hides the answer for good. */
+  it("wraps progress at the width OMP asks for", async () => {
+    const tool = requireTool((await registerExtensionTools()).tools, "urls_providers");
+    const result = await tool.execute("test", {} as never, undefined, undefined, context);
+    const drawn = tool.renderResult?.(result, { expanded: false, isPartial: true }, theme);
+
+    const narrow = drawn?.render(8);
+    expect(narrow?.every((line) => line.length <= 8)).toBe(true);
+    expect(narrow?.join("")).toBe("muted(Asking the sources…)");
+    expect(drawn?.render(80)).toEqual(["muted(Asking the sources…)"]);
+  });
+
   it("shows the answer in the result row, a long one cut until it's expanded", async () => {
     stubJSON({
       has_next: false,
@@ -157,7 +154,8 @@ describe("urls OMP extension", () => {
     );
     const draw = (expanded: boolean) => {
       const drawn = tool.renderResult?.(result, { expanded, isPartial: false }, theme);
-      return (drawn as unknown as CapturedText).text.split("\n");
+      if (!drawn) throw new Error("Missing result renderer");
+      return drawn.render(100);
     };
 
     expect(draw(false)).toEqual([
@@ -174,7 +172,7 @@ describe("urls OMP extension", () => {
     const result = await tool.execute("test", {} as never, undefined, undefined, context);
     const drawn = tool.renderResult?.(result, { expanded: false, isPartial: false }, theme);
 
-    expect((drawn as unknown as CapturedText).text.split("\n")).toHaveLength(8);
+    expect(drawn?.render(200)).toHaveLength(8);
   });
 
   it.each([0, 100001, 1.5])("refuses discover limit %s in the core", async (limit) => {

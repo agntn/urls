@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { registerOmpTools, type OmpRenderers } from "@agntn/tools/omp";
+import { registerOmpTools, terminalRows, type OmpRenderers } from "@agntn/tools/omp";
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 
 import type * as UrlsTools from "../../dist/tools.d.mts";
@@ -63,18 +63,17 @@ function answerLines(result: Answer, expanded: boolean): string {
 export default async function urlsExtension(pi: ExtensionAPI): Promise<void> {
   pi.setLabel("Urls");
   const { urlsTools } = await loadTools();
-  const { Text } = pi.pi;
   const renderers = Object.fromEntries(
     Object.entries(describeCall).map(([name, describe]): [string, OmpRenderers] => [
       name,
       {
         describeCall: describe,
         renderResult(result, { expanded, isPartial }, theme) {
-          if (isPartial) return new Text(theme.fg("muted", "Asking the sources…"), 0, 0);
-          return new Text(answerLines(result, expanded), 0, 0);
+          if (isPartial) return terminalRows(theme.fg("muted", "Asking the sources…"));
+          return terminalRows(answerLines(result, expanded));
         },
       },
     ]),
   );
-  registerOmpTools(pi, urlsTools, { Text, renderers });
+  registerOmpTools(pi, urlsTools, { renderers });
 }
