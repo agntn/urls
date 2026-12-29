@@ -15,12 +15,18 @@ export default defineNuxtConfig({
     url: "https://urls.agntn.dev",
     name: "@agntn/urls",
   },
+  /** The explorer has a URL, but no Markdown page. */
+  sitemap: { urls: ["/discover"] },
+  agentDiscovery: {
+    excludePrefixes: { extend: ["/discover"] },
+    robots: { aiPolicy: false },
+  },
   llms: {
-    domain: "https://urls.agntn.dev",
     title: "@agntn/urls",
     description:
       "Passive URL discovery over web archives and threat intel indexes, as a library, a CLI, an MCP server and Pi and OMP extensions.",
     sections: [
+      { title: "Docs", contentCollection: "docs" },
       {
         title: "Explorer",
         description: "Run urls_discover through the docs worker and read the text an agent gets back.",

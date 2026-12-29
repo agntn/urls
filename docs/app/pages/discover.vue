@@ -12,6 +12,14 @@ const DESCRIPTION = "Run urls_discover through the docs worker. Pick a domain an
 useSeo({ title: TITLE, description: DESCRIPTION, type: "article", breadcrumbs: [{ title: TITLE, path: "/discover" }] });
 defineOgImage("Docs.takumi", { headline: "Explorer", title: TITLE, description: "Run urls_discover through the docs worker and see what an agent gets back" }, { alt: "@agntn/urls explorer" });
 
+/** Docus advertises a `/discover.md` that doesn't exist. */
+const removeAlternate = injectHead().hooks?.hook("tags:resolve", (ctx) => {
+  ctx.tags = ctx.tags.filter(
+    (tag) => !(tag.tag === "link" && tag.props.type === "text/markdown"),
+  );
+});
+onScopeDispose(() => removeAlternate?.());
+
 const route = useRoute();
 const router = useRouter();
 

@@ -39,7 +39,7 @@ function firstPagePath(item: ContentNavigationItem): string {
  * current section only, title included; `sections` feeds the header's tabs and `fullNavigation` the
  * mobile menu, which has no tabs and needs every section.
  *
- * @returns {object} `sidebarNavigation`, `fullNavigation` and `sections`.
+ * @returns {object} Sidebar, mobile menu, tabs and the active navigation mode.
  */
 export function useSubNavigation() {
   const route = useRoute();
@@ -47,9 +47,7 @@ export function useSubNavigation() {
   const navigation = inject<Ref<ContentNavigationItem[]>>("navigation");
 
   const subNavigationMode = computed(() =>
-    route.meta.layout === "docs"
-      ? (appConfig.navigation as { sub?: "header" | "aside" } | undefined)?.sub
-      : undefined,
+    route.meta.layout === "docs" ? appConfig.navigation?.sub : undefined,
   );
 
   const currentSection = computed(() => {
@@ -76,5 +74,5 @@ export function useSubNavigation() {
     })),
   );
 
-  return { sidebarNavigation, fullNavigation, sections };
+  return { sidebarNavigation, fullNavigation, sections, subNavigationMode };
 }
