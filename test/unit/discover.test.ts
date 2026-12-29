@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { runDiscover, runDiscoverPage } from "../../src/core/discover.ts";
 import { DEFAULT_DISCOVER_LIMIT, MAX_DISCOVER_RESULTS } from "../../src/core/types.ts";
 import "../../src/providers/index.ts";

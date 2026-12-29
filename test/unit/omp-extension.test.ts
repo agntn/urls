@@ -5,7 +5,7 @@ import type {
   Theme,
   ToolDefinition,
 } from "@oh-my-pi/pi-coding-agent";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 /** Compiled OMP gives an extension only the package root, so loading the TUI barrel has to fail. */
 vi.mock("@oh-my-pi/pi-coding-agent/tui", () => {

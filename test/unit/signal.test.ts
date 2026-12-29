@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { create } from "../../src/core/registry.ts";
 import type { ProviderConfig } from "../../src/core/types.ts";
 import { stubHanging } from "../helpers.ts";

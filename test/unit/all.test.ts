@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { discoverAll, discoverWithFallback } from "../../src/core/all.ts";
 import { stubHanging } from "../helpers.ts";
 import "../../src/providers/index.ts";

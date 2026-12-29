@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vite-plus/test";
 import { UnknownProviderError } from "../../src/core/errors.ts";
 import { providers } from "../../src/core/registry.ts";
 import { isAllProviders, resolveProvider, selectProvider } from "../../src/core/resolve.ts";

@@ -59,10 +59,8 @@ Keep AGENTS.md updated with project status.
   from `dependencies`
 - **Registry**: lazy manifest (`builtins` in `src/providers/index.ts`); `create()` is async,
   single-flight, retries a rejected load; `sideEffects: false`; subpath `./providers/*`
-- **Test**: vitest + `test/eval-*.mjs` subprocess gates
-- **Lint**: oxlint + oxfmt through `@agntn/ox` (spread, not extends). Readonly allow-list is host
-  ABI, lib types with mutating methods, and the three classes the rule cannot see as unused
-  mutably (`Provider`, `UrlCollector`, `UrlsError`). Eval `*.mjs` override only `no-unsafe-*`.
+- **Tests**: Import from `vite-plus/test`. Testing a docs helper? The publish job runs the whole suite without `docs/node_modules` or `docs/.nuxt`. Put its test dependencies in the root `devDependencies`.
+- **Lint**: Spread `@agntn/ox` into `vite.config.ts`. The readonly exceptions cover host APIs, mutable library types and three classes (`Provider`, `UrlCollector`, `UrlsError`). Only `no-unsafe-*` is off for the subprocess evals.
 - **Package manager**: pnpm 12, one workspace with `docs/`; versions live in the `deps` and `dev`
   catalogs of `pnpm-workspace.yaml`
 
@@ -70,18 +68,17 @@ Keep AGENTS.md updated with project status.
 
 - `pnpm build` - production build
 - `pnpm dev` - stub build for development
-- `pnpm test` - run unit tests once
+- `pnpm test` runs once. `pnpm test:watch` waits for edits.
 - `pnpm test:cli` / `pnpm test:mcp` / `pnpm test:packed` - eval gates (live network unless
   `URLS_EVAL_OFFLINE=1`)
-- `pnpm lint` - build + oxlint + oxfmt check
-- `pnpm fmt` - build + auto-fix lint + format
+- `pnpm lint` and `pnpm fmt` build the library before Vite+ checks or fixes the code.
 - `pnpm typecheck` - base tsc + extensions tsc
 - `pnpm release` - test, build, changelogen release
 - `pnpm run docs` / `pnpm docs:build` - docs site dev server and Workers build, from `docs/`
 
 ## Structure
 
-```
+```text
 src/core/                  - types, errors, client, registry, resolve, all, url helpers, format
 src/core/discover.ts       - runDiscover (explicit / all / fallback) and the bounded
                              runDiscoverPage; no `@agntn/tools`, the docs worker imports it
@@ -174,6 +171,6 @@ test/eval-cli.mjs etc.     - packaged/CLI/MCP subprocess gates
 | virustotal  | live (v3)    | legacy `vtapi/v2` answers 403 HTML (dead); v3 `domains/{d}/urls` with `x-apikey`                                                |
 | commoncrawl | blocked here | `index.commoncrawl.org` refused here; tests mock HTTP; CDX URLs stay on configured origin                                       |
 
-## Status
+## Contributions
 
 - Pull requests and issues use short, freeform descriptions focused on why a change is needed.

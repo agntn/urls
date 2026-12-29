@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { readInt, toHttpError } from "../../docs/server/utils/query.ts";
 import { HTTPError, PaymentError, RateLimitError } from "../../src/core/errors.ts";
 

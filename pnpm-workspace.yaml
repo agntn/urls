@@ -39,12 +39,10 @@ catalogs:
     changelogen: 0.6.2
     h3: 1.15.11
     obuild: 0.4.40
-    oxfmt: 0.63.0
-    oxlint: 1.78.0
-    oxlint-tsgolint: ^7.0.2001
+    oxlint-tsgolint: 7.0.2009
     shiki: 4.4.3
     typescript: 7.0.2
-    vitest: 4.1.12
+    vite-plus: 1.9.0
     wrangler: 4.128.0
 
 cleanupUnusedCatalogs: true

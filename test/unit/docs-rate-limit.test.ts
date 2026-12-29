@@ -1,9 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-/** Stands in for `ohash`, which only `docs/` installs. The tests compare keys, not hashes. */
-vi.mock("ohash", () => ({ hash: (value: unknown) => `h:${String(value)}` }));
-
-const { assertRateLimit } = await import("../../docs/server/utils/query.ts");
+import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { assertRateLimit } from "../../docs/server/utils/query.ts";
 
 interface FakeEvent {
   readonly headers: Readonly<Record<string, string>>;
@@ -49,6 +45,14 @@ afterEach(() => {
 });
 
 describe("docs rate limit key", () => {
+  it("keeps the client address out of the key sent to the limiter", async () => {
+    const address = "203.0.113.7";
+    const key = await keyFor(address);
+
+    expect(key).toMatch(/\S/u);
+    expect(key).not.toContain(address);
+  });
+
   it("counts every address of one IPv6 /64 as one client", async () => {
     const subjects = new Set<string | undefined>();
     for (const address of [
